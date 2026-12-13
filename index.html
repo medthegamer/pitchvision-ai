@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PITCHVISION AI</title>
+
+  <!-- PWA CONFIGURATION -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="AI-powered cricket batting performance analyser">
+
+  <!-- Apple device support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PITCHVISION">
+
+  <!-- WEBSITE CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 1. TensorFlow core MUST load first -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+
+  <!-- 2. WebGL backend -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.17.0/dist/tf-backend-webgl.min.js"></script>
+
+  <!-- 3. MoveNet pose detection -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+
+  <!-- EXISTING JAVASCRIPT -->
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div>
+      <div class="eyebrow">AI CRICKET PERFORMANCE LAB</div>
+      <h1>🏏 PITCHVISION AI</h1>
+      <p>Smart batting technique analyser</p>
+    </div>
+    <div id="status" class="status">READY</div>
+  </header>
+
+  <section class="panel">
+    <h2>1. Upload batting video</h2>
+    <input id="videoFile" type="file" accept="video/*">
+
+    <div class="video-wrap" id="videoWrap">
+      <video id="video" controls playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div id="videoPlaceholder">Upload a batting video to begin</div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn">▶ Start analysis</button>
+      <button id="pauseBtn" class="secondary">Ⅱ Pause</button>
+      <button id="resetBtn" class="secondary">↺ Reset</button>
+      <button id="slowBtn" class="secondary">0.5× Slow motion</button>
+      <button id="normalBtn" class="secondary">1× Normal speed</button>
+    </div>
+
+    <p id="selectionText" class="hint">The main visible person will be selected automatically.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Technique analysis</h2>
+
+    <div class="score-main">
+      <div>
+        <div class="eyebrow">OVERALL TECHNIQUE SCORE</div>
+        <div id="totalScore" class="big-score">--<small>/100</small></div>
+      </div>
+      <div id="scoreLabel" class="score-label">Waiting for analysis</div>
+    </div>
+
+    <div id="scoreRows" class="score-rows">
+      <p class="muted">Your scores will appear here after analysis begins.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Movement analysis</h2>
+
+    <div class="grid">
+      <div class="metric">
+        <span>Body movement</span>
+        <strong id="bodyMovement">--</strong>
+      </div>
+
+      <div class="metric">
+        <span>Foot movement</span>
+        <strong id="footMovement">--</strong>
+      </div>
+
+      <div class="metric">
+        <span>Head stability</span>
+        <strong id="headMovement">--</strong>
+      </div>
+
+      <div class="metric">
+        <span>Wrist / swing activity</span>
+        <strong id="swingMovement">--</strong>
+      </div>
+    </div>
+
+    <p id="movementAnalysis" class="result-text">Movement analysis will appear here.</p>
+
+    <p class="hint">Foot movement is measured from visible ankle movement. The camera view does not reliably identify which foot is the front foot.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4. Possible shot analysis</h2>
+
+    <div id="shotType" class="result-text">Waiting for video analysis.</div>
+
+    <div id="events" class="event-list">No events analysed yet.</div>
+
+    <p class="hint">Shot labels are tentative estimates from body and wrist movement, not confirmed cricket-shot recognition.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5. AI coach feedback</h2>
+
+    <div id="feedback" class="feedback">Your coaching feedback will appear here after analysis.</div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Analysis summary</h2>
+
+    <div class="grid">
+      <div class="metric">
+        <span>Frames analysed</span>
+        <strong id="frames">0</strong>
+      </div>
+
+      <div class="metric">
+        <span>Video duration</span>
+        <strong id="duration">--</strong>
+      </div>
+
+      <div class="metric">
+        <span>Pose detections</span>
+        <strong id="detections">0</strong>
+      </div>
+
+      <div class="metric">
+        <span>Analysis status</span>
+        <strong id="summaryStatus">Waiting</strong>
+      </div>
+    </div>
+
+    <button id="reportBtn" class="report-button">⬇ Download analysis report</button>
+  </section>
+
+  <footer>Experimental computer-vision estimates · PITCHVISION AI</footer>
+
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("PITCHVISION AI ready!"))
+      .catch((error) => console.error("Service Worker error:", error));
+  });
+}
+</script>
+
+</body>
+</html>

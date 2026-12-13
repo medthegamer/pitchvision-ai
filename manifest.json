@@ -1,0 +1,12 @@
+
+{
+  "name": "PITCHVISION AI",
+  "short_name": "PITCHVISION",
+  "description": "AI-powered cricket batting performance analyser",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080b0a",
+  "theme_color": "#080b0a",
+  "orientation": "any"
+}
